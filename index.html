@@ -6,13 +6,12 @@
 <title>My Holiday Wishlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #0f1d3d;
     --navy-deep: #0a1430;
-    --card: rgba(255, 255, 255, 0.06);
-    --card-line: rgba(220, 228, 245, 0.18);
+    --line: rgba(220, 228, 245, 0.18);
     --silver: #dfe5f0;
     --silver-dim: #aab4c8;
     --white: #ffffff;
@@ -22,21 +21,15 @@
   body {
     font-family: "Lato", system-ui, sans-serif;
     color: var(--silver);
-    background:
-      radial-gradient(ellipse at top, #1b2d5a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    background: radial-gradient(ellipse at top, #1b2d5a 0%, var(--navy) 45%, var(--navy-deep) 100%);
     background-attachment: fixed;
     min-height: 100vh;
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
   /* ---------- Sparkles ---------- */
-  #sky {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
+  #sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .dot {
     position: absolute;
     border-radius: 50%;
@@ -54,16 +47,11 @@
     0%, 100% { opacity: .15; transform: scale(.7); }
     50%      { opacity: 1;   transform: scale(1); }
   }
-  @keyframes spin {
-    from { rotate: 0deg; } to { rotate: 360deg; }
-  }
+  @keyframes spin { from { rotate: 0deg; } to { rotate: 360deg; } }
 
   /* ---------- Layout ---------- */
   .wrap { position: relative; z-index: 1; }
-  header {
-    text-align: center;
-    padding: 72px 20px 28px;
-  }
+  header { text-align: center; padding: 64px 20px 20px; }
   .eyebrow {
     letter-spacing: .35em;
     text-transform: uppercase;
@@ -71,96 +59,76 @@
     color: var(--silver-dim);
   }
   h1 {
-    font-family: "Great Vibes", cursive;
-    font-weight: 400;
-    font-size: clamp(4rem, 12vw, 7.5rem);
-    line-height: 1.05;
-    margin: 8px 0 10px;
+    font-family: "Dancing Script", cursive;
+    font-weight: 700;
+    font-size: clamp(3.6rem, 11vw, 6.5rem);
+    line-height: 1.1;
+    margin: 6px 0 6px;
     color: var(--white);
     text-shadow: 0 0 18px rgba(200, 215, 255, .45);
   }
   header p {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-size: 1.25rem;
+    font-family: "Dancing Script", cursive;
+    font-size: 1.6rem;
     color: var(--silver);
-    max-width: 520px;
-    margin: 0 auto;
+    margin: 0;
   }
   .divider {
     width: 140px; height: 1px;
-    margin: 28px auto 0;
+    margin: 26px auto 0;
     background: linear-gradient(90deg, transparent, var(--silver), transparent);
   }
 
   main {
-    max-width: 1080px;
+    max-width: 820px;
     margin: 0 auto;
-    padding: 30px 22px 70px;
-    display: grid;
-    gap: 28px;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    padding: 20px 22px 60px;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-line);
-    border-radius: 20px;
-    overflow: hidden;
-    backdrop-filter: blur(4px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  .item {
     display: flex;
-    flex-direction: column;
-    transition: transform .3s, box-shadow .3s;
+    align-items: center;
+    gap: 34px;
+    padding: 34px 0;
+    border-bottom: 1px solid var(--line);
   }
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, .35), 0 0 22px rgba(190, 205, 255, .15);
+  .item:last-child { border-bottom: none; }
+  .photos {
+    flex: 0 0 260px;
+    display: flex;
+    gap: 10px;
   }
-  .photo {
-    background: #f4f5f8;
+  .photos img {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
     aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
-    padding: 18px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #f4f5f8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255,255,255,.12);
   }
-  .photo img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .body { padding: 22px 22px 26px; }
-  h2 {
-    font-family: "Great Vibes", cursive;
-    font-weight: 400;
-    font-size: 2.3rem;
+  .photos.pair img { aspect-ratio: 3 / 4; }
+  .photos img.contain { object-fit: contain; padding: 12px; }
+  .text h2 {
+    font-family: "Dancing Script", cursive;
+    font-weight: 700;
+    font-size: 2.6rem;
     line-height: 1.1;
     margin: 0 0 10px;
     color: var(--white);
   }
-  .body p { margin: 0 0 12px; font-size: .95rem; }
-  .details {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-size: .88rem;
-    color: var(--silver-dim);
+  .text p { margin: 0; font-size: 1.02rem; }
+
+  @media (max-width: 620px) {
+    .item { flex-direction: column; text-align: center; gap: 20px; }
+    .photos { flex-basis: auto; width: 100%; max-width: 320px; }
   }
-  .details li { padding: 3px 0 3px 18px; position: relative; }
-  .details li::before {
-    content: "";
-    position: absolute;
-    left: 2px; top: 11px;
-    width: 7px; height: 7px;
-    background: var(--silver);
-    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  }
-  .details strong { color: var(--silver); font-weight: 700; }
 
   footer {
     position: relative; z-index: 1;
     text-align: center;
     padding: 0 20px 50px;
-    font-family: "Great Vibes", cursive;
+    font-family: "Dancing Script", cursive;
     font-size: 2rem;
     color: var(--silver);
   }
@@ -174,68 +142,61 @@
   <header>
     <div class="eyebrow">Holiday 2026</div>
     <h1>My Wishlist</h1>
-    <p>A few little things I'd love this season</p>
+    <p>a few little things I'd love this season</p>
     <div class="divider"></div>
   </header>
 
   <main>
-    <article class="card">
-      <div class="photo">
-        <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9798893310481/puzzle-mania-9798893310481_lg.jpg" alt="Puzzle Mania! book cover">
+    <section class="item">
+      <div class="photos">
+        <img class="contain" src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9798893310481/puzzle-mania-9798893310481_lg.jpg" alt="Puzzle Mania! book">
       </div>
-      <div class="body">
+      <div class="text">
         <h2>Puzzle Mania!</h2>
-        <p>The New York Times Games puzzle book, full of Wordle, Connections, Spelling Bee, Minis and more.</p>
-        <ul class="details">
-          <li><strong>Title:</strong> Puzzle Mania! by NYT Games &amp; Joel Fagliano</li>
-          <li>Hardcover edition</li>
-        </ul>
+        <p>The New York Times Games puzzle book by NYT Games and Joel Fagliano, packed with Wordle, Connections, Spelling Bee, Minis and more. The hardcover edition would be perfect.</p>
       </div>
-    </article>
+    </section>
 
-    <article class="card">
-      <div class="photo">
-        <img src="https://www.astridandmiyu.com/cdn/shop/files/AM25-Q3C-H-ESS-MED-S_1.jpg?width=800" alt="Thin silver hoop earrings">
+    <section class="item">
+      <div class="photos">
+        <img src="https://i.etsystatic.com/15894370/r/il/b35241/1440688204/il_fullxfull.1440688204_389j.jpg" alt="Thin silver hoop earrings">
       </div>
-      <div class="body">
+      <div class="text">
         <h2>Silver Hoops</h2>
-        <p>Simple, thin hoop earrings in sterling silver.</p>
-        <ul class="details">
-          <li><strong>Size:</strong> medium, about 1.25&ndash;1.5&Prime; across</li>
-          <li><strong>Style:</strong> thin and delicate, not chunky</li>
-          <li><strong>Ideas:</strong> Astrid &amp; Miyu Essential Medium Hoops or Thomas Sabo medium hoops</li>
-        </ul>
+        <p>Thin, medium-sized hoop earrings in sterling silver. Simple and delicate, nothing chunky.</p>
       </div>
-    </article>
+    </section>
 
-    <article class="card">
-      <div class="photo">
-        <img src="https://assets.bombas.com/image/fetch/c_crop,h_3040,w_3040/b_rgb:f1f1ee,c_scale,w_620/f_auto,q_auto/https://images.ctfassets.net/09hbx69ra4p2/6tYgnOSspmFPXMmhQumZ1x/a0fbce57ad1d546ae3986a1f45bcdefc/11570-purple_sea_mix-adult-female-calf-layflat-HO26-transparent.png" alt="Soft crew socks">
+    <section class="item">
+      <div class="photos pair">
+        <img src="https://assets.bombas.com/image/fetch/c_crop,h_3040,w_3040/b_rgb:f1f1ee,c_scale,w_1068/f_auto,q_auto/https://images.ctfassets.net/09hbx69ra4p2/3CkeQ8DvPfDM0n8Sc34FgE/3052157f01217c05d1573cb28c549df8/12108-fairislemix-adult-female-layflat-1-transparent.png" alt="Fair isle crew socks">
+        <img src="https://assets.bombas.com/image/fetch/c_crop,h_3040,w_3040/b_rgb:f1f1ee,c_scale,w_1068/f_auto,q_auto/https://images.ctfassets.net/09hbx69ra4p2/7IfELtG4jotsv6I1ax7aEy/2f9e18092f9bb8d4027a6fd12e6568ec/7994-mixed-adult-4-layflat-1-transparent.png" alt="Crew socks in mixed colors">
       </div>
-      <div class="body">
+      <div class="text">
         <h2>Cozy Socks</h2>
-        <p>Really soft crew-length socks, in a mix of light and dark colors.</p>
-        <ul class="details">
-          <li><strong>Brand:</strong> Bombas, or any other super-soft brand</li>
-          <li><strong>Length:</strong> crew</li>
-          <li><strong>Colors:</strong> some light, some dark</li>
-        </ul>
+        <p>Really soft crew socks, from Bombas or any other super-soft brand. A mix of light and dark colors would be wonderful.</p>
       </div>
-    </article>
+    </section>
 
-    <article class="card">
-      <div class="photo">
-        <img src="https://homesick.com/cdn/shop/files/HMS.TheNutcracker.Ecom.PDP.2.png" alt="Cinnamon spice holiday candle">
+    <section class="item">
+      <div class="photos">
+        <img src="https://images.unsplash.com/photo-1603666048331-3ddd6d4fe3fd?w=700&h=700&fit=crop" alt="A burning red pillar candle">
       </div>
-      <div class="body">
+      <div class="text">
         <h2>Holiday Candle</h2>
-        <p>A good-quality candle with a warm, cozy holiday scent.</p>
-        <ul class="details">
-          <li><strong>Scent:</strong> cinnamon spice, clove, something warm</li>
-          <li><strong>Ideas:</strong> Homesick &ldquo;The Nutcracker&rdquo; or NEST Holiday</li>
-        </ul>
+        <p>A good-quality candle in a warm cinnamon spice scent, to make the house smell like the holidays.</p>
       </div>
-    </article>
+    </section>
+
+    <section class="item">
+      <div class="photos">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvTvBcGVd_9eBvrvxxpyz61IWIGItLNlroM3WhLuCygFmjBJZbEA_1S2M0&s=10" alt="An over-the-top Christmas restaurant">
+      </div>
+      <div class="text">
+        <h2>A Very Merry Dinner</h2>
+        <p>Dinner out at an over-the-top Christmas restaurant, the kind covered floor to ceiling in lights, tinsel and ornaments. Somewhere like the Miracle Christmas pop-up at Taphouse 15.</p>
+      </div>
+    </section>
   </main>
 
   <footer>Thank you, and happy holidays</footer>
