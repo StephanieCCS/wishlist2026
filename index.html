@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Holiday Wishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f1e8;
+    --card: #fffdf9;
+    --ink: #2b2420;
+    --muted: #7a6d63;
+    --accent: #9c3b2a;
+    --accent-soft: #f1ddd5;
+    --line: #e7dccf;
+    --gold: #b88a3e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    text-align: center;
+    padding: 64px 20px 36px;
+  }
+  .eyebrow {
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-size: .75rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    margin: 10px 0 12px;
+  }
+  header p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: opacity .25s;
+  }
+  .card.got { opacity: .5; }
+  .icon {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    display: grid; place-items: center;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+  .want { color: var(--muted); font-size: .92rem; margin: 0 0 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag {
+    font-size: .72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  ul.options { list-style: none; padding: 0; margin: 0 0 18px; flex: 1; }
+  ul.options li {
+    border-top: 1px dashed var(--line);
+    padding: 12px 0;
+  }
+  ul.options li:first-child { border-top: none; padding-top: 0; }
+  .opt-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .opt-name { font-weight: 600; font-size: .95rem; }
+  .price { color: var(--accent); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+  .opt-note { font-size: .84rem; color: var(--muted); margin: 3px 0 6px; }
+  a.shop {
+    font-size: .84rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a.shop:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block;
+    font-size: .66rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+  label.check {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    cursor: pointer;
+  }
+  label.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 0 20px 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Holiday 2026</div>
+  <h1>My Wishlist</h1>
+  <p>A few things I'd love this season. Any option listed under an item is perfect — pick whatever's easiest!</p>
+</header>
+
+<main>
+
+  <!-- Puzzle Mania -->
+  <article class="card" data-id="puzzle">
+    <div class="icon">🧩</div>
+    <h2>Puzzle Mania!</h2>
+    <p class="want">The New York Times Games puzzle book — Wordle, Connections, Spelling Bee, Minis and more.</p>
+    <div class="tags"><span class="tag">Hardcover</span><span class="tag">224 pages</span></div>
+    <ul class="options">
+      <li>
+        <div class="opt-head"><span class="opt-name">Puzzle Mania! (NYT Games &amp; Joel Fagliano)</span><span class="price">~$38</span></div>
+        <p class="opt-note">Lay-flat hardcover. Often discounted at Target.</p>
+        <a class="shop" href="https://www.target.com/p/puzzle-mania-by-the-new-york-times-games-joel-fagliano-hardcover/-/A-1002316823" target="_blank" rel="noopener">Target →</a>
+        &nbsp;·&nbsp;
+        <a class="shop" href="https://www.porchlightbooks.com/products/puzzle-mania-the-new-york-times-games-9798893310481" target="_blank" rel="noopener">Indie bookstore →</a>
+      </li>
+    </ul>
+    <label class="check"><input type="checkbox"> Someone's got this one</label>
+  </article>
+
+  <!-- Earrings -->
+  <article class="card" data-id="earrings">
+    <div class="icon">💍</div>
+    <h2>Silver Hoop Earrings</h2>
+    <p class="want">Thin, simple hoops in sterling silver — medium size (about 30–40&nbsp;mm across).</p>
+    <div class="tags"><span class="tag">Sterling silver</span><span class="tag">Thin</span><span class="tag">Medium</span></div>
+    <ul class="options">
+      <li>
+        <div class="opt-head"><span class="opt-name">Thomas Sabo Silver Medium Hoops<span class="badge">Top pick</span></span><span class="price">~$79</span></div>
+        <p class="opt-note">Delicate recycled 925 silver, 4&nbsp;cm diameter, flexible and comfy.</p>
+        <a class="shop" href="https://thomassabo.com/US/en_US/pd/hoop-earrings/CR728-001-21-VG.html" target="_blank" rel="noopener">Thomas Sabo →</a>
+      </li>
+      <li>
+        <div class="opt-head"><span class="opt-name">Classic Thin Solid Sterling Hoops (Etsy)</span><span class="price">~$20–24</span></div>
+        <p class="opt-note">Thin wire hoops, choose a size around 1.25–1.5". Smooth finish, nickel-free.</p>
+        <a class="shop" href="https://www.etsy.com/listing/688057441" target="_blank" rel="noopener">Etsy →</a>
+      </li>
+    </ul>
+    <label class="check"><input type="checkbox"> Someone's got this one</label>
+  </article>
+
+  <!-- Socks -->
+  <article class="card" data-id="socks">
+    <div class="icon">🧦</div>
+    <h2>Soft Crew Socks</h2>
+    <p class="want">Bombas crew socks (or another really soft brand) — a mix of light <em>and</em> dark colors.</p>
+    <div class="tags"><span class="tag">Crew length</span><span class="tag">Light colors</span><span class="tag">Dark colors</span><span class="tag">Women's M</span></div>
+    <ul class="options">
+      <li>
+        <div class="opt-head"><span class="opt-name">Bombas Women's Solids Crew<span class="badge">Top pick</span></span><span class="price">~$14–18/pair</span></div>
+        <p class="opt-note">Extra-long staple cotton, cushioned footbed, seamless toe. Multipacks save a bit.</p>
+        <a class="shop" href="https://bombas.com/" target="_blank" rel="noopener">Bombas →</a>
+      </li>
+      <li>
+        <div class="opt-head"><span class="opt-name">Arvin Goods Crew Sock</span><span class="price">~$15/pair</span></div>
+        <p class="opt-note">Soft, sustainable alternative in lots of neutral colors.</p>
+        <a class="shop" href="https://arvingoods.com/" target="_blank" rel="noopener">Arvin Goods →</a>
+      </li>
+    </ul>
+    <label class="check"><input type="checkbox"> Someone's got this one</label>
+  </article>
+
+  <!-- Candle -->
+  <article class="card" data-id="candle">
+    <div class="icon">🕯️</div>
+    <h2>Holiday Candle</h2>
+    <p class="want">A good-quality candle for the season — warm cinnamon spice is my favorite.</p>
+    <div class="tags"><span class="tag">Cinnamon</span><span class="tag">Clove</span><span class="tag">Cozy</span></div>
+    <ul class="options">
+      <li>
+        <div class="opt-head"><span class="opt-name">Homesick — The Nutcracker<span class="badge">Top pick</span></span><span class="price">~$38</span></div>
+        <p class="opt-note">Cinnamon, clove &amp; pecan with vanilla. Soy blend, 13.75&nbsp;oz, 60–80 hr burn.</p>
+        <a class="shop" href="https://homesick.com/products/the-nutcracker-candle" target="_blank" rel="noopener">Homesick →</a>
+      </li>
+      <li>
+        <div class="opt-head"><span class="opt-name">NEST New York — Holiday Classic</span><span class="price">~$50</span></div>
+        <p class="opt-note">Cinnamon, clove, pine, mandarin &amp; amber. A bestseller, up to 60 hr burn.</p>
+        <a class="shop" href="https://bluemercury.com/products/nest-new-york-holiday-classic-candle" target="_blank" rel="noopener">Bluemercury →</a>
+      </li>
+      <li>
+        <div class="opt-head"><span class="opt-name">Yankee Candle — Sparkling Cinnamon 3-Wick</span><span class="price">Budget</span></div>
+        <p class="opt-note">Straight-up cinnamon, very well reviewed.</p>
+        <a class="shop" href="https://www.yankeecandle.com/yankee-candle/candles/candle-styles/3-wick-candles/sparkling-cinnamon/SAP_2671311.html" target="_blank" rel="noopener">Yankee Candle →</a>
+      </li>
+    </ul>
+    <label class="check"><input type="checkbox"> Someone's got this one</label>
+  </article>
+
+</main>
+
+<footer>Prices are approximate and may change. Thank you! ❤️</footer>
+
+<script>
+  // Remember checked items on this device (per-viewer only).
+  document.querySelectorAll('.card').forEach(card => {
+    const id = card.dataset.id;
+    const box = card.querySelector('input[type=checkbox]');
+    try { if (localStorage.getItem('wish-' + id) === '1') { box.checked = true; card.classList.add('got'); } } catch (e) {}
+    box.addEventListener('change', () => {
+      card.classList.toggle('got', box.checked);
+      try { localStorage.setItem('wish-' + id, box.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
